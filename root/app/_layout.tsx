@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import * as Notifications from "expo-notifications";
 import { Stack, useRouter } from "expo-router";
 
@@ -10,7 +10,7 @@ export default function RootLayout() {
     const subscription = Notifications.addNotificationResponseReceivedListener(
       (response) => {
         // 1. Extract the custom data payload you sent with the notification
-        const eventData = response.notification.request.content.data;
+        const eventData = response.notification.request.content.data as any;
 
         // 2. Route the user to the map and pass the coordinates as URL parameters
         // Make sure your map screen can read these parameters and use them to center the map
